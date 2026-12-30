@@ -1,0 +1,25 @@
+@media print {
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .card {
+    border: 1px solid #cbd5e1;
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .site-header {
+    padding: 0 0 10px;
+    border-bottom: 2px solid #0f172a;
+  }
+
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}
