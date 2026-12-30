@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Calculate student marks, percentage, 10-point SGPA, grades, analytics, and printable marksheets." />
+  <title>Student Result Calculator</title>
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/print.css" media="print" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>Student Result Calculator</h1>
+      <p class="muted">Percentage, 10-Point SGPA, Grade Analytics &amp; Printable Marksheet</p>
+    </div>
+    <button type="button" id="theme-toggle-btn" class="btn btn-ghost no-print">Dark Mode</button>
+  </header>
+
+  <main class="container">
+    <section class="card no-print" aria-labelledby="entry-heading">
+      <h2 id="entry-heading">Enter Marks</h2>
+      <form id="result-form" novalidate>
+        <div class="meta-grid">
+          <label class="field">
+            <span>Student Name</span>
+            <input type="text" id="student-name" class="input" placeholder="e.g. Khushi Gill" />
+          </label>
+          <label class="field">
+            <span>Semester / Term</span>
+            <input type="text" id="semester" class="input" placeholder="e.g. Sem 3 - CSE" />
+          </label>
+        </div>
+
+        <div class="table-wrap">
+          <table class="entry-table">
+            <thead>
+              <tr>
+                <th>Subject</th>
+                <th>Marks</th>
+                <th>Max Marks</th>
+                <th>Credits</th>
+                <th aria-label="Actions"></th>
+              </tr>
+            </thead>
+            <tbody id="subjects-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="actions-bar">
+          <button type="button" id="add-subject-btn" class="btn btn-ghost">+ Add Subject</button>
+          <div class="actions-right">
+            <button type="button" id="reset-btn" class="btn btn-ghost">Reset</button>
+            <button type="submit" class="btn btn-primary">Calculate Result</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="results-section" class="card" aria-labelledby="results-heading" hidden>
+      <div class="results-header">
+        <div>
+          <h2 id="results-heading">Marksheet Summary</h2>
+          <p class="muted"><span id="res-student"></span> &middot; <span id="res-semester"></span></p>
+        </div>
+        <span id="res-grade" class="badge grade-pass">A</span>
+      </div>
+
+      <div class="summary-grid">
+        <div class="stat-tile"><span>Total Marks</span><strong id="res-total">0 / 0</strong></div>
+        <div class="stat-tile"><span>Percentage</span><strong id="res-percent">0%</strong></div>
+        <div class="stat-tile"><span>SGPA (10-Scale)</span><strong id="res-sgpa">0.00</strong></div>
+        <div class="stat-tile"><span>Division</span><strong id="res-division">-</strong></div>
+      </div>
+
+      <div class="analytics-grid">
+        <div>
+          <h3>Subject Breakdown</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Subject</th>
+                  <th>Marks</th>
+                  <th>Credits</th>
+                  <th>%</th>
+                  <th>Grade</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="subject-breakdown"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>Insights</h3>
+          <ul class="insights-list">
+            <li><span>Average</span><strong id="stat-avg">0%</strong></li>
+            <li><span>Median</span><strong id="stat-median">0%</strong></li>
+            <li><span>Highest</span><strong id="stat-best">-</strong></li>
+            <li><span>Lowest</span><strong id="stat-low">-</strong></li>
+          </ul>
+          <h3>Grade Distribution</h3>
+          <div id="grade-chart" class="grade-chart"></div>
+        </div>
+      </div>
+
+      <div class="actions-bar no-print">
+        <button type="button" id="save-btn" class="btn btn-primary">Save Result</button>
+        <div class="actions-right">
+          <button type="button" id="export-csv-btn" class="btn btn-ghost">Export CSV</button>
+          <button type="button" id="export-txt-btn" class="btn btn-ghost">Export TXT</button>
+          <button type="button" id="print-btn" class="btn btn-ghost">Print / PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card no-print" aria-labelledby="history-heading">
+      <div class="results-header">
+        <h2 id="history-heading">Saved Results</h2>
+        <button type="button" id="clear-history-btn" class="btn btn-sm btn-danger">Clear All</button>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
