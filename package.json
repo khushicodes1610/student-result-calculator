@@ -1,0 +1,22 @@
+{
+  "name": "student-result-calculator",
+  "version": "1.0.0",
+  "description": "Responsive Student Result, Percentage, Grade & SGPA Calculator with analytics, history, dark mode, CSV export, and printable marksheets.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "student",
+    "result-calculator",
+    "sgpa",
+    "cgpa",
+    "grading",
+    "vanilla-js"
+  ],
+  "author": "Khushi Gill",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  }
+}
